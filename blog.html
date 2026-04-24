@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon Blog</title>
+<style>
+body { font-family: Arial; max-width: 800px; margin: 40px auto; }
+#view { border:1px solid #ccc; padding:15px; min-height:150px; white-space:pre-wrap; }
+textarea { width:100%; height:250px; display:none; margin-top:10px; }
+input { width:100%; padding:10px; margin-top:10px; }
+button { margin-top:10px; padding:10px; }
+</style>
+</head>
+<body>
+
+<h2>🌐 Mon Blog</h2>
+
+<div id="view">Chargement...</div>
+
+<input type="password" id="key" placeholder="Clé admin">
+<button onclick="login()">Connexion</button>
+
+<textarea id="editor"></textarea>
+<button id="saveBtn" onclick="save()" style="display:none;">💾 Sauvegarder</button>
+
+<script>
+const ADMIN_KEY = "1234";
+let isAdmin = false;
+
+let content = localStorage.getItem("blog") || "Bienvenue sur mon blog !";
+document.getElementById("view").innerText = content;
+
+function login() {
+    const key = document.getElementById("key").value;
+
+    if (key === ADMIN_KEY) {
+        isAdmin = true;
+        document.getElementById("editor").style.display = "block";
+        document.getElementById("saveBtn").style.display = "block";
+        document.getElementById("editor").value = content;
+        alert("Mode admin activé !");
+    } else {
+        alert("Mauvaise clé !");
+    }
+}
+
+function save() {
+    if (!isAdmin) return;
+
+    content = document.getElementById("editor").value;
+    localStorage.setItem("blog", content);
+    document.getElementById("view").innerText = content;
+
+    alert("Blog mis à jour !");
+}
+</script>
+
+</body>
+</html>
